@@ -3,7 +3,7 @@ syntax = "proto3";
 option csharp_namespace = "LearnRpc.Server";
 
 import "google/protobuf/empty.proto";
-import "google/protobuf/api.proto";
+import "google/api/annotations.proto";
 
 package product;
 
@@ -38,8 +38,26 @@ message DeleteProductRequest{
 }
 
 service ProductRpcService  { 
-  rpc Create(ProductCreateRequest) returns (Product);
-  rpc Update(Product) returns (Product);
-  rpc GetList(ProductPageRequest) returns (ProductPageResponse);
-  rpc Delete(DeleteProductRequest) returns (google.protobuf.Empty);
+  rpc Create(ProductCreateRequest) returns (Product){
+    option(google.api.http) = {
+      post : "/product",
+      body : "*"
+    };
+  }
+  rpc Update(Product) returns (Product){
+    option(google.api.http) = {
+      put : "/product/{id}",
+      body : "*"
+    };
+  }
+  rpc GetList(ProductPageRequest) returns (ProductPageResponse){
+    option(google.api.http) = {
+      get : "/product",
+    };
+  }
+  rpc Delete(DeleteProductRequest) returns (google.protobuf.Empty){
+    option(google.api.http) = {
+      delete : "/product/{id}"
+    };
+  }
 }

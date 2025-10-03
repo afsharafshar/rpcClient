@@ -2,7 +2,8 @@ using LearnRpc.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddGrpc();
+builder.Services.AddGrpc()
+    .AddJsonTranscoding();
 
 var app = builder.Build();
 
