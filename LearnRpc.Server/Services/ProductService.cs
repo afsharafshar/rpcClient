@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using LearnRpc.Proto;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LearnRpc.Server.Services;
 
@@ -51,6 +52,7 @@ public class ProductService : ProductRpcService.ProductRpcServiceBase
         return Task.FromResult(new Empty());
     }
 
+    [Authorize]
     public override Task<ProductPageResponse> GetList(ProductPageRequest request, ServerCallContext context)
     {
         var response = new ProductPageResponse();

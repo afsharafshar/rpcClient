@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option csharp_namespace = "LearnRpc.Proto";
+
+import "google/protobuf/empty.proto";
+
+message AuthResponse{
+  string token =1;
+}
+
+service AuthRpcService {
+  rpc Authenticate(google.protobuf.Empty) returns(AuthResponse);
+}
