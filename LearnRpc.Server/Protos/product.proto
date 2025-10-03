@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+option csharp_namespace = "LearnRpc.Server";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/api.proto";
+
+package product;
+
+message Product {
+  int32 id = 1;
+  string name = 2;
+  double price = 3;
+  string description =4;
+  int32 sku= 5;
+}
+
+message ProductCreateRequest {
+  string name = 1;
+  double price = 2;
+  string description =3;
+  int32 sku= 4;
+}
+
+message ProductPageRequest{
+  int32 pageIndex =1;
+  int32 pageSize =2;
+}
+
+message ProductPageResponse {
+  int32 pageIndex =1;
+  int32 pageSize =2;
+  repeated Product products =3; 
+}
+
+message DeleteProductRequest{
+  int32 id=1;
+}
+
+service ProductRpcService  { 
+  rpc Create(ProductCreateRequest) returns (Product);
+  rpc Update(Product) returns (Product);
+  rpc GetList(ProductPageRequest) returns (ProductPageResponse);
+  rpc Delete(DeleteProductRequest) returns (google.protobuf.Empty);
+}
