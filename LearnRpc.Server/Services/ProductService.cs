@@ -2,13 +2,19 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
+using LearnRpc.Proto;
 
 namespace LearnRpc.Server.Services;
 
 public class ProductService : ProductRpcService.ProductRpcServiceBase
 {
     private readonly ILogger<ProductService> _logger;
-    private List<Product> _products = [];
+
+    private List<Product> _products =
+    [
+        new Product() { Id = 1, Description = "test ", Name = "test", Sku = 3, Price = 5 }
+    ];
+
     private int _id = 0;
 
     public ProductService(ILogger<ProductService> logger)

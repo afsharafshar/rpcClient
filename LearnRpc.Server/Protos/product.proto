@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option csharp_namespace = "LearnRpc.Server";
+option csharp_namespace = "LearnRpc.Proto";
 
 import "google/protobuf/empty.proto";
 import "google/api/annotations.proto";
