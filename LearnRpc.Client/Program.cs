@@ -6,7 +6,10 @@ using LearnRpc.Proto;
 Console.WriteLine("grpc client ");
 
 var url = "https://localhost:7274";
-var chanel = GrpcChannel.ForAddress(url);
+var chanel = GrpcChannel.ForAddress(url, new GrpcChannelOptions()
+{
+    Credentials = ChannelCredentials.Insecure
+});
 var authClient = new AuthRpcService.AuthRpcServiceClient(chanel);
 
 var tokenResponse = await authClient.AuthenticateAsync(new Empty());
